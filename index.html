@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoAified / Helpdesk</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f1ff;color:#0b1034;font:17px Arial,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header,form,button,nav,small{display:flex;align-items:center}
+header{padding:12px 3%;background:white;box-shadow:0 3px 18px #3725850c;gap:14px;font-size:20px}
+b{font-size:25px;border-left:1px solid #cccce2;padding-left:16px}
+em{font:normal 16px Arial;margin-left:auto}
+em:before{content:"";display:inline-block;background:#25cf68;border-radius:50%;width:10px;height:10px;margin-right:8px}
+strong{border-radius:50%;background:#dedbff;padding:16px 8px;font-size:14px}
+main{margin:auto;width:min(94%,840px);text-align:center;padding:32px 0}
+#spark{background:#e1dfff;border-radius:24px;padding:20px;width:94px;height:94px;color:#4835f3}
+h1{font-size:clamp(37px,5vw,56px);margin:13px auto 8px;letter-spacing:-2px}
+p,small{color:#4c5072;line-height:1.5}
+p{margin:0;font-size:20px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:36px auto 0;width:88%}
+button,input{font:inherit;color:inherit;min-width:0;border:0;background:none}
+button{cursor:pointer;justify-content:center}
+nav button,form,article{background:white;border-radius:17px;box-shadow:0 6px 16px #3027810d}
+nav button{gap:20px;padding:22px 24px;font-weight:bold;font-size:20px}
+nav button:after{content:"→";margin-left:auto;color:#626482;font-size:25px}
+svg{width:1.8em;height:1.8em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:hover{background:#fafaff;box-shadow:0 4px 14px #4326e51c}
+footer{width:min(94%,850px);margin:0 auto 22px}
+form{padding:10px 16px;border-radius:30px;gap:10px}
+form:focus-within{outline:2px solid #aba4ff}
+input{flex:1;padding:8px;outline:none;font-size:19px}
+#mic{color:#565a80;border-left:1px solid #d5d2ef;width:54px;touch-action:none;user-select:none}
+#mic.active{color:#de285b}
+#send{background:#4030ea;color:white;border-radius:50%;width:46px;height:46px}
+small{justify-content:center;margin-top:12px;gap:6px}
+small svg{width:18px}
+article{padding:24px;text-align:left;line-height:1.65;max-width:680px;margin:20px auto}
+#back{margin:auto;color:#4030ea}
+[hidden]{display:none}
+@media(max-width:680px){
+header{font-size:14px;gap:7px}b{font-size:18px;padding-left:7px}em,strong{font-size:12px}
+nav{width:100%;gap:10px;margin-top:20px}
+nav button{padding:15px 2px;flex-direction:column;font-size:15px;gap:10px}
+nav button:after{display:none}p,input{font-size:16px}form{gap:3px;padding:8px}
+#spark{width:72px;height:72px;padding:14px}
+}
+.tickets{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;color:#545378;font-size:16px}
+.tickets button{padding:7px 15px;border:1px solid #c1baff;border-radius:14px;color:#4030ea}
+</style>
+<header><svg viewBox="0 0 32 32" style="color:#4030ea;stroke-width:5"><path d="M27 8 16 2 4 9v14l12 7 12-7v-7H17"/></svg><b>GoAified</b> / Helpdesk <em id="online">Online</em><strong title="Fixed demo session">E102</strong></header>
+<main>
+<svg id="spark" viewBox="0 0 40 40" fill="currentColor" style="fill:currentColor"><path d="M15 7Q17 19 29 21Q17 23 15 35Q13 23 1 21Q13 19 15 7M30 1Q31 7 36 8Q31 9 30 15Q29 9 24 8Q29 7 30 1M33 26Q34 31 38 32Q34 33 33 38Q32 33 28 32Q32 31 33 26"/></svg>
+<section id="home">
+<h1>How can I help?</h1>
+<p>Ask about HR policies, IT support or your leave balance.</p>
+<nav>
+<button data-q="When should I request leave?"><svg viewBox="0 0 24 24" style="color:#987eff"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h1m5 0h1m-7 3h1"/></svg>Request leave</button>
+<button data-q="Check my leave balance"><svg viewBox="0 0 24 24" style="color:#24b887"><path d="M3 21v-8h4v8zM10 21V8h4v13zM17 21V3h4v18z"/></svg>Check balance</button>
+<button data-q="How do I reset my password?"><svg viewBox="0 0 24 24" style="color:#398aff"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3m-5 5v3"/></svg>Reset password</button>
+<button data-q="How do I claim an expense?"><svg viewBox="0 0 24 24" style="color:#ff945e"><path d="M4 22V3h16v19l-4-3-4 3-4-3zM8 7h8m-8 4h8m-8 4h4"/></svg>Claim expenses</button>
+</nav>
+<div class="tickets">Create a mock ticket
+<button data-q="Create an HR ticket">HR</button>
+<button data-q="Create an IT ticket">IT</button></div></section>
+<article hidden aria-live="polite" id="answer"></article>
+<button id="back" hidden>← All topics</button>
+</main>
+<footer><form>
+<input aria-label="Question" placeholder="Ask a question…" maxlength="500" required autocomplete="off">
+<button type="button" id="mic" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><g id="microphone"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0014 0m-7 7v4"/></g></svg></button>
+<button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+</form><small><svg viewBox="0 0 24 24"><use href="#microphone"/></svg><span role="status" id="hint"></span></small></footer>
+<script>
+const input=document.querySelector('input'), Speech=navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode
+const help=Speech?'Hold the mic to talk':'Voice unavailable here. Type your question.'
+hint.textContent=help
+mic.disabled=!Speech
+let busy=false, recording
+back.onclick=()=>{
+ window.speechSynthesis?.cancel()
+ home.hidden=false
+ answer.hidden=back.hidden=true
+ input.focus()
+}
+async function ask(text,voice=false){
+ if(busy||recording||(!voice&&!text.trim()))return
+ window.speechSynthesis?.cancel()
+ busy=true
+ input.value=''
+ home.hidden=back.hidden=true
+ answer.hidden=false
+ answer.textContent='Checking…'
+ try{
+  const res=voice
+   ? await fetch('/voice',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:text})
+   : await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
+  if(res.status===422){answer.textContent='Please repeat your question or type it below.';return}
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  answer.textContent=data.answer
+  online.textContent='Online'
+  if(voice && window.speechSynthesis){
+   const speech=new SpeechSynthesisUtterance(data.answer)
+   speech.onerror=()=>hint.textContent='Speech unavailable. Read the answer above.'
+   speechSynthesis.speak(speech)
+  }
+ }catch{
+  online.textContent='Unavailable'
+  answer.textContent='Unable to answer. Please try again.'
+ }finally{busy=false;back.hidden=false}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();ask(input.value)}
+document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>ask(btn.dataset.q))
+async function start(){
+ if(recording||busy||!Speech)return
+ window.speechSynthesis?.cancel()
+ const r=recording={chunks:[]}
+ hint.textContent='Allow microphone access…'
+ try{
+  r.context=new AudioContext({sampleRate:16000})
+  await r.context.resume()
+  await r.context.audioWorklet.addModule('/capture.js')
+  if(recording!==r)return
+  r.stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(recording!==r){r.stream.getTracks().forEach(t=>t.stop());return}
+  const node=new AudioWorkletNode(r.context,'capture')
+  node.port.onmessage=e=>{if(recording===r)r.chunks.push(e.data)}
+  r.context.createMediaStreamSource(r.stream).connect(node)
+  node.connect(r.context.destination)
+  mic.classList.add('active')
+  hint.textContent='Listening… Release to send.'
+  r.timer=setTimeout(()=>stop(true),19000)
+ }catch{
+  if(recording===r){stop(false);hint.textContent='Check microphone permission or type a question.'}
+ }
+}
+function stop(submit){
+ const r=recording
+ if(!r)return
+ recording=null
+ clearTimeout(r.timer)
+ r.stream?.getTracks().forEach(t=>t.stop())
+ r.context?.close()
+ mic.classList.remove('active')
+ hint.textContent=help
+ if(!submit)return
+ const body=new Blob(r.chunks)
+ if(body.size<8000){hint.textContent='Hold until Listening appears, then speak.';return}
+ ask(body,true)
+}
+mic.onpointerdown=e=>{mic.setPointerCapture(e.pointerId);start()}
+mic.onpointerup=()=>stop(true)
+mic.onpointercancel=()=>stop(false)
+mic.onkeydown=e=>{if(e.code==='Space'&&!e.repeat)start()}
+mic.onkeyup=e=>{if(e.code==='Space')stop(true)}
+window.addEventListener('blur',()=>stop(false))
+</script></html>
